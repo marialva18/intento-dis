@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>CUS-07 - Generar Reportes</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#003366;--bg:#f5f8ff}
+  body{font-family:'Open Sans',sans-serif;margin:0;background:var(--bg);color:#07203a}
+  header{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+  .wrap{max-width:1000px;margin:26px auto;padding:18px}
+  .card{background:#fff;padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(28,39,70,0.06)}
+  .controls{display:flex;gap:10px;align-items:center}
+  input,select{padding:10px;border:1px solid #e6edf6;border-radius:8px}
+  button{background:var(--navy);color:#fff;padding:10px 12px;border:none;border-radius:8px;cursor:pointer}
+  table{width:100%;border-collapse:collapse;margin-top:12px}
+  th,td{padding:10px;border-bottom:1px solid #f1f5f9;text-align:left}
+</style>
+</head>
+<body>
+  <header>
+    <div>COPRODELI • Generar Reportes</div>
+    <div><a href="menu_principal.html" style="color:#fff;text-decoration:none;font-weight:600">← Menú</a></div>
+  </header>
+  <main class="wrap">
+    <div class="card">
+      <h2>Filtros</h2>
+      <div class="controls" style="margin-bottom:12px">
+        <label class="small">Fecha desde</label>
+        <input type="date" id="desde" />
+        <label class="small">Fecha hasta</label>
+        <input type="date" id="hasta" />
+        <select id="obra"><option value="">Todas las obras</option><option>Obra San Juan</option><option>Mejoramiento A</option></select>
+        <button onclick="buscar()">Buscar</button>
+      </div>
+
+      <table id="tabla">
+        <thead><tr><th>ID</th><th>Fecha</th><th>Obra</th><th>Tipo</th><th>Acciones</th></tr></thead>
+        <tbody></tbody>
+      </table>
+
+      <div id="no" style="display:none;color:#6b7280;text-align:center;padding:12px">No se encontraron registros</div>
+    </div>
+  </main>
+<script>
+const registros = [
+  {id:'RS-101',fecha:'2025-11-01',obra:'Obra San Juan',tipo:'Salida'},
+  {id:'RS-102',fecha:'2025-11-05',obra:'Mejoramiento A',tipo:'Salida'}
+];
+function buscar(){const desde=document.getElementById('desde').value;const hasta=document.getElementById('hasta').value;const obra=document.getElementById('obra').value; let list=registros.slice(); if(obra) list=list.filter(r=>r.obra===obra); const tbody=document.querySelector('#tabla tbody'); tbody.innerHTML=''; if(list.length===0){document.getElementById('tabla').style.display='none';document.getElementById('no').style.display='block';return;} document.getElementById('tabla').style.display='table';document.getElementById('no').style.display='none'; list.forEach(r=>{const tr=document.createElement('tr'); tr.innerHTML=`<td>${r.id}</td><td>${r.fecha}</td><td>${r.obra}</td><td>${r.tipo}</td><td><button onclick="preview('${r.id}')">Ver</button> <button onclick="download('${r.id}')">Descargar</button></td>`; tbody.appendChild(tr);});}
+function preview(id){alert('Vista previa: '+id)}
+function download(id){alert('Descargando reporte: '+id)}
+</script>
+</body>
+</html>

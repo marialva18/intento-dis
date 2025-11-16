@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CUS 04 - Aprobar Solicitud de Material</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <style>
+        :root{
+            --navy:#003366;
+            --glass: rgba(255,255,255,0.1);
+        }
+        body{
+            margin:0;padding:0;font-family:'Open Sans',sans-serif;
+            background:url('img/fondo_coprodeli.jpeg') center/cover no-repeat;
+            min-height:100vh;color:#fff;backdrop-filter:blur(3px);
+        }
+        .overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,20,40,0.7);z-index:0;}
+        .container{position:relative;z-index:2;max-width:950px;margin:auto;padding:30px;}
+        h1{margin:0 0 10px;font-size:1.8rem;}
+        .card{
+            background:var(--glass);
+            padding:20px;border-radius:14px;
+            border:1px solid rgba(255,255,255,0.15);
+            margin-bottom:18px;
+        }
+        table{width:100%;border-collapse:collapse;margin-top:15px;}
+        th,td{padding:10px;border-bottom:1px solid rgba(255,255,255,0.1);text-align:left;}
+        th{background:rgba(255,255,255,0.08);}
+        .btn{
+            padding:10px 18px;border:none;border-radius:8px;cursor:pointer;font-weight:600;margin-right:10px;
+        }
+        .btn-approve{background:#1db954;color:#fff;}
+        .btn-reject{background:#d32f2f;color:#fff;}
+        .btn-back{background:#003366;color:#fff;margin-top:10px;}
+        .actions{text-align:right;margin-top:18px;}
+        label{font-weight:600;}
+        select,textarea{
+            width:100%;padding:10px;margin-top:6px;border-radius:8px;border:none;
+            background:rgba(255,255,255,0.15);color:#fff;
+        }
+    </style>
+</head>
+<body>
+<div class="overlay"></div>
+<div class="container">
+    <h1>Aprobar Solicitud de Material</h1>
+    <p>Revisa los detalles de la solicitud y procede a aprobar o rechazar.</p>
+
+    <div class="card">
+        <h2 style="margin-top:0">Datos de la Solicitud</h2>
+        <p><strong>ID Solicitud:</strong> SOL-2025-014</p>
+        <p><strong>Solicitante:</strong> Juan Pérez (Responsable de Obra)</p>
+        <p><strong>Proyecto:</strong> Mejoramiento de Infraestructura Escolar</p>
+        <p><strong>Fecha:</strong> 15/11/2025</p>
+    </div>
+
+    <div class="card">
+        <h2 style="margin-top:0">Material Solicitado</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Descripción</th>
+                    <th>Unidad</th>
+                    <th>Cantidad Solicitada</th>
+                    <th>Cantidad Disponible</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Cemento Portland</td>
+                    <td>Bolsas</td>
+                    <td>25</td>
+                    <td>40</td>
+                </tr>
+                <tr>
+                    <td>Fierro Corrugado 1/2"</td>
+                    <td>Unidades</td>
+                    <td>50</td>
+                    <td>60</td>
+                </tr>
+                <tr>
+                    <td>Clavos 3"</td>
+                    <td>Caja</td>
+                    <td>10</td>
+                    <td>12</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2 style="margin-top:0">Observaciones</h2>
+        <label for="obs">Agregar comentario (opcional):</label>
+        <textarea id="obs" rows="3" placeholder="Ejemplo: Se aprueba parcialmente por stock limitado..."></textarea>
+    </div>
+
+    <div class="actions">
+        <button class="btn btn-approve">Aprobar</button>
+        <button class="btn btn-reject">Rechazar</button>
+    </div>
+
+    <a href="menu_principal.html"><button class="btn btn-back">Volver al Menú</button></a>
+</div>
+</body

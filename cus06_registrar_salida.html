@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>CUS-06 - Registrar Salida de Material</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet" />
+<style>
+  :root{--navy:#003366;--bg:#f5f8ff}
+  body{font-family:'Open Sans',sans-serif;margin:0;background:var(--bg);color:#07203a}
+  header{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+  .wrap{max-width:1000px;margin:26px auto;padding:18px}
+  .card{background:#fff;padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(28,39,70,0.06)}
+  input{padding:10px;border:1px solid #e6edf6;border-radius:8px}
+  table{width:100%;border-collapse:collapse;margin-top:12px}
+  th,td{padding:10px;border-bottom:1px solid #f1f5f9;text-align:left}
+  button{background:var(--navy);color:#fff;padding:10px 12px;border:none;border-radius:8px;cursor:pointer}
+  .muted{color:#6b7280}
+</style>
+</head>
+<body>
+  <header>
+    <div>COPRODELI • Registrar Salida</div>
+    <div><a href="menu_principal.html" style="color:#fff;text-decoration:none;font-weight:600">← Menú</a></div>
+  </header>
+  <main class="wrap">
+    <div class="card">
+      <h2>Validar código de solicitud</h2>
+      <div style="display:flex;gap:10px;align-items:center">
+        <input id="codigo" placeholder="Ej: SOL-001" />
+        <button onclick="validar()">Validar</button>
+      </div>
+      <div id="info" style="margin-top:12px;display:none">
+        <div class="muted">Solicitante: <strong id="solicitante"></strong></div>
+        <div class="muted">Destino: <strong id="destino"></strong></div>
+        <table id="tabla">
+          <thead><tr><th>Material</th><th>Cantidad solicitada</th><th>Entregar</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div style="margin-top:12px"><button onclick="registrarSalida()">Registrar salida material</button></div>
+      </div>
+      <div id="no" class="muted" style="display:none;margin-top:12px">No se encontró la solicitud</div>
+    </div>
+  </main>
+<script>
+const solicitudes=[{id:'SOL-001', solicitante:'Juan Pérez', destino:'Obra San Juan', items:[{mat:'Cemento',cant:20},{mat:'Clavos',cant:5}]}, {id:'SOL-002', solicitante:'María López', destino:'Mejoramiento A', items:[{mat:'Fierro',cant:30}]}];
+function validar(){const code=document.getElementById('codigo').value.trim().toUpperCase(); if(!code){alert('Ingrese código');return} const s=solicitudes.find(x=>x.id===code); if(!s){document.getElementById('info').style.display='none';document.getElementById('no').style.display='block';return} document.getElementById('no').style.display='none';document.getElementById('info').style.display='block';document.getElementById('solicitante').textContent=s.solicitante;document.getElementById('destino').textContent=s.destino; const tbody=document.querySelector('#tabla tbody');tbody.innerHTML=''; s.items.forEach((it,idx)=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${it.mat}</td><td>${it.cant}</td><td><input type="checkbox" data-idx="${idx}" checked></td>`;tbody.appendChild(tr);});}
+function registrarSalida(){ if(!confirm('¿Registrar salida?')) return; const code=document.getElementById('codigo').value.trim().toUpperCase(); const s=solicitudes.find(x=>x.id===code); if(!s){alert('Solicitud inválida');return} const entregados=[...document.querySelectorAll('#tabla tbody input[type=checkbox]')].filter(i=>i.checked).map(i=>parseInt(i.dataset.idx)); alert('Salida registrada: '+code+'\nItems entregados: '+entregados.length); document.getElementById('codigo').value=''; document.getElementById('info').style.display='none';}
+</script>
+</body>
+</html>

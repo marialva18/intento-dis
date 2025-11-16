@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CUS 02 - Registrar Ingreso de Material</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <style>
+        body{
+            margin:0;padding:0;font-family:'Open Sans',sans-serif;
+            background:#f5f8ff;
+        }
+        .topbar{
+            background:#003366;color:#fff;padding:16px 26px;
+            display:flex;align-items:center;justify-content:space-between;
+        }
+        .topbar h2{margin:0;font-size:1.3rem;font-weight:600}
+
+        .container{
+            max-width:900px;margin:26px auto;background:#fff;padding:26px;
+            border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,0.08);
+        }
+        h3{margin-top:0;color:#003366}
+
+        .form-group{
+            margin-bottom:18px;display:flex;flex-direction:column;
+        }
+        label{font-weight:600;color:#001f3f;margin-bottom:6px}
+        input,select,textarea{
+            padding:10px;border:1px solid #cfd9e8;border-radius:6px;font-size:1rem;
+        }
+        textarea{resize:vertical;min-height:80px}
+
+        .grid-2{
+            display:grid;grid-template-columns:1fr 1fr;gap:16px;
+        }
+
+        .btn{
+            padding:12px 18px;margin-top:10px;
+            background:#003366;color:#fff;border:none;border-radius:8px;
+            cursor:pointer;font-size:1rem;font-weight:600;
+        }
+        .btn:hover{background:#0a4a92}
+
+        table{
+            width:100%;border-collapse:collapse;margin-top:20px;
+        }
+        th,td{
+            border:1px solid #d1dbe8;padding:10px;text-align:left;
+        }
+        th{background:#e8f0ff;color:#003366;font-weight:700}
+
+        .add-row{
+            background:#0066cc;color:#fff;padding:8px 12px;border-radius:6px;
+            cursor:pointer;border:none;margin-bottom:10px;font-weight:600;
+        }
+        .add-row:hover{background:#004c99}
+
+        .back{
+            display:inline-block;margin-top:18px;color:#003366;font-weight:600;
+            text-decoration:none;
+        }
+    </style>
+</head>
+<body>
+    <div class="topbar">
+        <h2>CUS 02 — Registrar Ingreso de Material</h2>
+        <a href="menu_principal.html" style="color:#fff;text-decoration:none;font-weight:600">Volver al menú</a>
+    </div>
+
+    <div class="container">
+        <h3>Datos del Ingreso</h3>
+        <div class="grid-2">
+            <div class="form-group">
+                <label>N° de Orden de Compra</label>
+                <input type="text" placeholder="Ej. OC-2025-014" />
+            </div>
+            <div class="form-group">
+                <label>Proveedor</label>
+                <input type="text" placeholder="Nombre del proveedor" />
+            </div>
+            <div class="form-group">
+                <label>Fecha de Ingreso</label>
+                <input type="date" />
+            </div>
+            <div class="form-group">
+                <label>Guía de Remisión</label>
+                <input type="text" placeholder="Número de guía" />
+            </div>
+        </div>
+
+        <h3>Detalle del Material</h3>
+        <button class="add-row" onclick="addRow()">+ Agregar material</button>
+
+        <table id="tablaMateriales">
+            <thead>
+                <tr>
+                    <th>Descripción</th>
+                    <th>Unidad</th>
+                    <th>Cantidad</th>
+                    <th>Eliminar</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <div class="form-group">
+            <label>Observaciones</label>
+            <textarea placeholder="Notas adicionales"></textarea>
+        </div>
+
+        <button class="btn">Registrar ingreso</button>
+        <br>
+        <a href="cus01_consultar_orden.html" class="back">← Regresar</a>
+    </div>
+
+    <script>
+        function addRow(){
+            const tbody = document.querySelector('#tablaMateriales tbody');
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td><input type="text" placeholder="Descripción" /></td>
+                <td><input type="text" placeholder="Unidad" style="width:80px" /></td>
+                <td><input type="number" min="0" style="width:90px" /></td>
+                <td><button onclick="this.parentNode.parentNode.remove()" style="background:#cc0000;color:#fff;border:none;padding:6px 10px;border-radius:6px;cursor:pointer">X</button></td>
+            `;
+            tbody.appendChild(tr);
+        }
+    </script>
+</body>
+</html>

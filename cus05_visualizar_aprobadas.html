@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>CUS-05 - Visualizar Solicitudes Aprobadas</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet" />
+<style>
+  :root{--navy:#003366;--muted:#6b7280;--bg:#f5f8ff}
+  body{font-family:'Open Sans',sans-serif;margin:0;background:var(--bg);color:#07203a}
+  header{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+  .wrap{max-width:1000px;margin:26px auto;padding:18px}
+  .card{background:#fff;padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(28,39,70,0.06)}
+  h2{color:var(--navy);margin:0 0 12px 0}
+  .controls{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+  input{padding:10px;border:1px solid #e6edf6;border-radius:8px}
+  button{background:var(--navy);color:#fff;padding:10px 12px;border:none;border-radius:8px;cursor:pointer;font-weight:600}
+  table{width:100%;border-collapse:collapse;margin-top:10px}
+  th,td{padding:10px;border-bottom:1px solid #f1f5f9;text-align:left}
+  th{background:#f8fbff;color:var(--muted);font-weight:700}
+  .muted{color:var(--muted)}
+</style>
+</head>
+<body>
+  <header>
+    <div>COPRODELI • Solicitudes Aprobadas</div>
+    <div><a href="menu_principal.html" style="color:#fff;text-decoration:none;font-weight:600">← Menú</a></div>
+  </header>
+  <main class="wrap">
+    <div class="card">
+      <h2>Solicitudes aprobadas</h2>
+      <div class="controls">
+        <input id="filtro" placeholder="Código de solicitud (ej: SOL-001)" />
+        <button onclick="filtrar()">Buscar</button>
+        <button onclick="resetFiltro()" style="background:transparent;color:var(--navy);border:1px solid #e6edf6;border-radius:8px;padding:10px 12px">Mostrar todas</button>
+      </div>
+
+      <table aria-label="Tabla solicitudes aprobadas" id="tabla">
+        <thead>
+          <tr><th>Código</th><th>Solicitante</th><th>Fecha</th><th>Proyecto</th><th>Acciones</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <div id="noResults" class="muted" style="display:none;padding:14px;text-align:center">No se encontró orden de compra</div>
+    </div>
+  </main>
+
+<script>
+const data = [
+  {id:'SOL-001', solicitante:'Juan Pérez', fecha:'2025-10-15', proyecto:'Mejoramiento Escuela A'},
+  {id:'SOL-002', solicitante:'María López', fecha:'2025-10-20', proyecto:'Obra San Juan'},
+  {id:'SOL-003', solicitante:'Carlos Ruiz', fecha:'2025-11-02', proyecto:'Mantenimiento Plaza'}
+];
+function render(list){
+  const tbody = document.querySelector('#tabla tbody'); tbody.innerHTML='';
+  if(list.length===0){document.getElementById('tabla').style.display='none';document.getElementById('noResults').style.display='block';return}
+  document.getElementById('tabla').style.display='table';document.getElementById('noResults').style.display='none';
+  list.forEach(s=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML = `<td>${s.id}</td><td>${s.solicitante}</td><td>${s.fecha}</td><td>${s.proyecto}</td><td><button onclick="ver('${s.id}')">Ver</button></td>`;
+    tbody.appendChild(tr);
+  });
+}
+function filtrar(){const q=document.getElementById('filtro').value.trim().toUpperCase(); if(!q){render(data);return;} render(data.filter(x=>x.id.includes(q)))}
+function resetFiltro(){document.getElementById('filtro').value='';render(data)}
+function ver(id){const s=data.find(x=>x.id===id); if(!s){alert('No encontrado');return} window.location.href=`cus05_ver_solicitud.html?id=${id}`}
+render(data);
+</script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menú Principal - COPRODELI</title>
+
+    <!-- Fuente ONG -->
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+        :root{
+            --navy: #003366;
+            --overlay: rgba(0,20,40,0.75);
+            --glass: rgba(255,255,255,0.08);
+        }
+        html,body{height:100%;}
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Open Sans', sans-serif;
+            background: url('img/fondo_coprodeli.jpeg') no-repeat center center/cover;
+            height: 100vh;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--overlay);
+            backdrop-filter: blur(3px);
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1000px;
+            width: calc(100% - 40px);
+            text-align: center;
+            padding: 36px;
+            box-sizing: border-box;
+        }
+
+        header.topbar{
+            display:flex;align-items:center;justify-content:space-between;margin-bottom:18px
+        }
+        .brand{display:flex;gap:12px;align-items:center}
+        .brand img{height:50px}
+        .brand h1{font-size:1.4rem;margin:0;color:var(--navy);background:linear-gradient(90deg,#eaf1ff,transparent);-webkit-background-clip:text;background-clip:text}
+
+        .frase {
+            font-size: 1.05rem;
+            margin: 8px 0 26px 0;
+            color: #e7f0ff;
+        }
+
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .opcion {
+            background: var(--glass);
+            padding: 18px;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.12);
+            color: #ffffff;
+            font-size: 1.05rem;
+            font-weight: 600;
+            transition: transform .18s ease, background .18s ease;
+            cursor: pointer;
+            display:flex;align-items:center;justify-content:center;min-height:84px
+        }
+
+        .opcion:hover {
+            transform: translateY(-6px);
+            background: rgba(255,255,255,0.16);
+        }
+
+        a { text-decoration: none; color: inherit; display:block; width:100%; height:100%; }
+
+        .controls-roles{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-bottom:12px}
+        .role-badge{background:rgba(255,255,255,0.08);padding:6px 10px;border-radius:999px;font-weight:600}
+        .role-select{padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.12);background:transparent;color:#fff}
+
+        footer {
+            margin-top: 28px;
+            font-size: 0.9rem;
+            opacity: 0.9;
+            color:#e6eefc
+        }
+
+        @media(max-width:640px){
+            .frase{font-size:0.95rem}
+            .brand h1{font-size:1.1rem}
+        }
+    </style>
+</head>
+<body>
+    <div class="overlay"></div>
+
+    <div class="container" role="main" aria-labelledby="menuTitle">
+        <header class="topbar">
+            <div class="brand">
+                <!-- Si tienes el logo, puedes reemplazar el src -->
+                <img src="img/logo_coprodeli.png" alt="Logo COPRODELI" onerror="this.style.display='none'" />
+                <div>
+                    <h1 id="menuTitle">Sistema de Gestión de Almacén</h1>
+                    <div class="small" style="font-size:13px;color:#dbe9ff">Área de logística • COPRODELI</div>
+                </div>
+            </div>
+
+            <div class="controls-roles" aria-hidden="false">
+                <div class="role-badge" id="currentRoleLabel">Rol: <strong id="roleText">(simulación)</strong></div>
+                <!-- selector para probar distintos roles (solo demo) -->
+                <label for="roleSelect" style="font-size:13px;color:#e7f0ff">Simular rol:</label>
+                <select id="roleSelect" class="role-select" aria-label="Seleccionar rol">
+                    <option value="almacenera">Almacenera</option>
+                    <option value="responsable_obra">Responsable de obra</option>
+                    <option value="responsable_almacen">Responsable de almacén</option>
+                </select>
+            </div>
+        </header>
+
+        <div class="frase">“Comprometidos con el bienestar y desarrollo de nuestra comunidad”</div>
+
+        <nav class="menu" aria-label="Menú principal">
+            <!-- Cada opción tiene un data-roles con la lista de roles que pueden verla -->
+            <div class="opcion" data-roles="almacenera,responsable_almacen" id="opt_consultar">
+                <a href="cus01_consultar_orden.html" title="Consultar orden de compra">Consultar Orden de Compra</a>
+            </div>
+
+            <div class="opcion" data-roles="almacenera" id="opt_ingreso">
+                <a href="cus02_registrar_ingreso.html">Registrar Ingreso de Material</a>
+            </div>
+
+            <div class="opcion" data-roles="responsable_obra" id="opt_registrar_solicitud">
+                <a href="cus03_registrar_solicitud.html">Registrar Solicitud de Material</a>
+            </div>
+
+            <div class="opcion" data-roles="responsable_almacen" id="opt_aprobar">
+                <a href="cus04_aprobar_solicitud.html">Aprobar Solicitud de Material</a>
+            </div>
+
+            <div class="opcion" data-roles="almacenera" id="opt_aprobadas">
+                <a href="cus05_visualizar_aprobadas.html">Visualizar Solicitudes Aprobadas</a>
+            </div>
+
+            <div class="opcion" data-roles="almacenera" id="opt_salida">
+                <a href="cus06_registrar_salida.html">Registrar Salida de Material</a>
+            </div>
+
+            <div class="opcion" data-roles="responsable_almacen" id="opt_reportes">
+                <a href="cus07_reportes.html">Generar Reportes</a>
+            </div>
+        </nav>
+
+        <footer>
+            © COPRODELI – Plataforma de Gestión | Prototipo UI 
+        </footer>
+    </div>
+
+    <script>
+        // Simulación de rol — en la aplicación real, esta variable vendrá del login
+        function applyRole(role){
+            // mostrar/ocultar opciones según atributo data-roles
+            document.querySelectorAll('[data-roles]').forEach(el=>{
+                const roles = el.dataset.roles.split(',').map(r=>r.trim());
+                if(roles.includes(role)){
+                    el.style.display='flex';
+                } else {
+                    el.style.display='none';
+                }
+            });
+            document.getElementById('roleText').textContent = role.replaceAll('_',' ');
+        }
+
+        const roleSelect = document.getElementById('roleSelect');
+        roleSelect.addEventListener('change', e=> applyRole(e.target.value));
+
+        // Inicializar con un rol por defecto (puedes cambiarlo para pruebas)
+        const initialRole = 'almacenera';
+        roleSelect.value = initialRole;
+        applyRole(initialRole);
+    </script>
+</body>
+</html>

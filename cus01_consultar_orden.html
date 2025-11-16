@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CUS-01 Consultar Orden de Compra</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+        body{margin:0;padding:0;font-family:'Open Sans',sans-serif;background:#f4f7fb;color:#003366}
+        header{background:#003366;color:#fff;padding:16px 26px;display:flex;align-items:center;justify-content:space-between}
+        header h2{margin:0;font-size:1.4rem}
+        .container{padding:26px;max-width:1000px;margin:auto}
+        .card{background:#fff;padding:20px;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,0.08);margin-bottom:20px}
+        .search-area{display:flex;gap:12px;margin-bottom:18px}
+        input{padding:10px;border-radius:8px;border:1px solid #ccd6e3;flex:1}
+        button{padding:10px 18px;background:#003366;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:600}
+        button:hover{background:#1a4a80}
+        table{width:100%;border-collapse:collapse;margin-top:12px}
+        th,td{padding:12px;border-bottom:1px solid #e3e8ef;text-align:left}
+        th{background:#ebf1fa;color:#003366}
+        tr:hover{background:#f0f6ff}
+        .ver-btn{color:#003366;font-weight:600;cursor:pointer;text-decoration:underline}
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>CUS-01 • Consultar Orden de Compra</h2>
+    <a href="menu_principal.html" style="color:white;text-decoration:none;font-weight:600">← Volver al menú</a>
+</header>
+
+<div class="container">
+
+    <div class="card">
+        <h3>Buscar orden de compra</h3>
+        <div class="search-area">
+            <input type="text" id="codigoInput" placeholder="Ingrese código de orden de compra..." />
+            <button onclick="buscarOrden()">Buscar</button>
+        </div>
+        <small style="color:#555">* También puede seleccionar directamente de la lista</small>
+    </div>
+
+    <div class="card">
+        <h3>Listado de órdenes registradas</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Proveedor</th>
+                    <th>Fecha</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tablaOC">
+                <tr>
+                    <td>OC-00123</td>
+                    <td>Constructora Andina</td>
+                    <td>2025-02-03</td>
+                    <td>Pendiente</td>
+                    <td><span class="ver-btn" onclick="verOrden('OC-00123')">Ver</span></td>
+                </tr>
+                <tr>
+                    <td>OC-00124</td>
+                    <td>Materiales Perú</td>
+                    <td>2025-02-10</td>
+                    <td>En proceso</td>
+                    <td><span class="ver-btn" onclick="verOrden('OC-00124')">Ver</span></td>
+                </tr>
+                <tr>
+                    <td>OC-00125</td>
+                    <td>Proveedor Norte</td>
+                    <td>2025-02-12</td>
+                    <td>Completado</td>
+                    <td><span class="ver-btn" onclick="verOrden('OC-00125')">Ver</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<script>
+function buscarOrden(){
+    const codigo = document.getElementById('codigoInput').value.trim();
+    if(!codigo){alert('Ingrese un código.');return;}
+    const fila = [...document.querySelectorAll('#tablaOC tr')].find(tr=> tr.children[0].textContent===codigo);
+    if(!fila){alert('No se encontró orden de compra.');return;}
+    verOrden(codigo);
+}
+
+function verOrden(cod){
+    window.location.href = `ver_orden.html?codigo=${cod}`;
+}
+</script>
+
+</body>
+</html>
